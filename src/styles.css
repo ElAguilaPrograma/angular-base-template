@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/*
+ * Tailwind v4: la config vive aquí (no en tailwind.config.js).
+ * `dark:` se activa con la clase .dark en <html> (la pone DarkModeService),
+ * no con la preferencia del sistema.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* `inline` hace que las utilidades usen la variable directamente,
+   así cambian al alternar .dark y funcionan los modificadores de opacidad (bg-brand-primary/20). */
+@theme inline {
+    --color-brand-primary: var(--color-primary);
+    --color-brand-secondary: var(--color-secondary);
+    --color-brand-thirdary: var(--color-thirdary);
+    --color-brand-bg: var(--background);
+    --color-brand-surface: var(--surface);
+    --color-brand-text: var(--text-main);
+    --color-brand-text-muted: var(--text-muted);
+    --color-brand-border: var(--border-color);
+}
+
+@theme {
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+    color-scheme: light;
+    --color-primary: #1d4ed8;
+    --color-secondary: #7c3aed;
+    --color-thirdary: #f97316;
+    --background: #f8fafc;
+    --surface: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border-color: #cbd5e1;
+}
+
+.dark {
+    color-scheme: dark;
+    --color-primary: #135bec;
+    --color-secondary: #8b5cf6;
+    --color-thirdary: #f97316;
+    --background: #101622;
+    --surface: #101828;
+    --text-main: #f9fafb;
+    --text-muted: #94a3b8;
+    --border-color: #1e293b;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text-main);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
