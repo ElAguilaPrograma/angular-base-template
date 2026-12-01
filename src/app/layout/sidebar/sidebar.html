@@ -1,0 +1,54 @@
+<app-confirm-dialog [(isOpen)]="showConfirmDialog" title="Logout" message="Do you want to log out of your session?"
+    (confirm)="handleConfirm()" />
+
+<aside [class.-translate-x-full]="!sidebarService.isOpen()"
+    class="fixed top-0 left-0 z-40 w-64 h-screen bg-brand-bg transition-transform lg:translate-x-0 border-r border-brand-border flex flex-col lg:shadow-2xl"
+    [class.shadow-2xl]="sidebarService.isOpen()">
+
+    <!-- Marca -->
+    <div class="px-6 py-6 flex items-center gap-3">
+        <div class="bg-brand-primary text-white p-2 rounded-xl flex items-center justify-center shadow-lg shadow-brand-primary/20">
+            <ng-icon name="heroShieldCheck" class="text-2xl" strokeWidth="2" />
+        </div>
+        <div class="flex flex-col">
+            <span class="font-bold text-base leading-tight">{{ brand.name }}</span>
+            <span class="text-brand-text-muted text-xs font-medium">{{ brand.subtitle }}</span>
+        </div>
+    </div>
+
+    <!-- Navegación (sale de core/config/nav.config.ts) -->
+    <nav class="flex flex-col gap-1 px-4 grow mt-2">
+        @for (item of navItems(); track item.route) {
+            <a [routerLink]="item.route"
+                routerLinkActive="!bg-brand-primary !text-white !font-bold shadow-md shadow-brand-primary/20"
+                class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all group text-brand-text-muted hover:text-brand-text hover:bg-brand-primary/10 relative">
+                <ng-icon [name]="item.icon" class="text-xl group-hover:scale-110 transition-transform" />
+                <span class="text-sm font-medium">{{ item.label }}</span>
+            </a>
+        }
+    </nav>
+
+    <!-- Tema -->
+    <div class="px-3 py-3">
+        <app-button variant="outline" [fullWidth]="true" (click)="darkModeService.toggleTheme()">
+            <ng-icon [name]="darkModeService.isDark() ? 'heroMoon' : 'heroSun'" class="text-xl mr-2" />
+            {{ darkModeService.isDark() ? 'Dark Mode' : 'Light Mode' }}
+        </app-button>
+    </div>
+
+    <!-- Usuario -->
+    <div class="p-4 mx-2 mb-4 border-t border-brand-border">
+        <div class="flex items-center gap-3 pt-2">
+            <div class="w-10 h-10 min-w-10 rounded-full flex items-center justify-center overflow-hidden border border-brand-border">
+                <img [src]="avatarUrl()" alt="User" class="w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col grow min-w-0">
+                <span class="font-semibold text-sm truncate">{{ user()?.fullName }}</span>
+                <span class="text-brand-text-muted text-xs truncate">{{ user()?.role }}</span>
+            </div>
+            <app-icon-button label="Logout" (click)="showConfirmDialog.set(true)">
+                <ng-icon name="heroArrowRightStartOnRectangle" class="text-xl" />
+            </app-icon-button>
+        </div>
+    </div>
+</aside>
